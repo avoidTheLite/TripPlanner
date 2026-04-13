@@ -5,18 +5,20 @@ import type { TopologyData } from '@project/maps';
 // x=0 is Jacksonville (left), x=8 is Florence SMN (right).
 // y=0 is top — lower y = higher on the map.
 const SCHEMATIC_POSITIONS: Record<string, { x: number; y: number }> = {
-  JAX: { x: 0, y: 4 },
-  ATL: { x: 2, y: 4 },  // Hub — all routes pass through
-  FCO: { x: 5, y: 4 },  // Rome: same horizontal line as ATL
-  MXP: { x: 5, y: 2 },  // Milan: 45° up from ATL
-  VCE: { x: 5, y: 1 },  // Venice: further up
-  NAP: { x: 5, y: 6 },  // Naples: 45° down from ATL
-  FLR: { x: 5, y: 5 },  // Florence Airport: dead-end spur, slightly below FCO line
-  TERMINI: { x: 6, y: 4 },
+  JAX:         { x: 0, y: 4 },
+  ATL:         { x: 2, y: 4 },  // Hub — all routes pass through
+  CDG:         { x: 3, y: 5 },  // Paris CDG: 45° diagonal below ATL — Route B via Euro hub
+  FCO:         { x: 5, y: 4 },  // Rome: same horizontal line as JAX/ATL
+  MXP:         { x: 5, y: 2 },  // Milan: 45° up from ATL
+  VCE:         { x: 5, y: 1 },  // Venice: further up
+  NAP:         { x: 5, y: 6 },  // Naples: 45° down from ATL
+  FLR:         { x: 5, y: 5 },  // Florence Airport: 45° below ATL, horizontal from CDG
+  TERMINI:     { x: 6, y: 4 },
   CENTRALE_MI: { x: 6, y: 2 },
-  MESTRE: { x: 6, y: 1 },
+  MESTRE:      { x: 6, y: 1 },
   CENTRALE_NA: { x: 6, y: 6 },
-  SMN: { x: 8, y: 4 },  // Florence SMN: final destination, far right
+  SMN:         { x: 8, y: 4 },  // Florence SMN train station
+  HOTEL:       { x: 9, y: 5 },  // Final destination: 45° diagonal from SMN, horizontal from FLR
 };
 
 export const tripToTopology = (trip: Trip): TopologyData => ({

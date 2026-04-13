@@ -21,7 +21,9 @@
     { "id": "CENTRALE_MI", "type": "train_station", "city": "Milan", "country": "IT", "name": "Milano Centrale", "lat": 45.4861, "lng": 9.2044 },
     { "id": "MESTRE", "type": "train_station", "city": "Venice", "country": "IT", "name": "Venezia Mestre", "lat": 45.4822, "lng": 12.2306 },
     { "id": "CENTRALE_NA", "type": "train_station", "city": "Naples", "country": "IT", "name": "Napoli Centrale", "lat": 40.8531, "lng": 14.2722 },
-    { "id": "SMN", "type": "train_station", "city": "Florence", "country": "IT", "name": "Firenze Santa Maria Novella", "lat": 43.7764, "lng": 11.2474 }
+    { "id": "SMN", "type": "train_station", "city": "Florence", "country": "IT", "name": "Firenze Santa Maria Novella", "lat": 43.7764, "lng": 11.2474 },
+    { "id": "CDG", "type": "airport", "city": "Paris", "country": "FR", "name": "Paris Charles de Gaulle", "lat": 49.0097, "lng": 2.5479 },
+    { "id": "HOTEL", "type": "hotel", "city": "Florence", "country": "IT", "name": "Florence Centro", "lat": 43.7731, "lng": 11.2560 }
   ],
 
   "edges": [
@@ -190,6 +192,34 @@
       "frequency_daily": 29,
       "duration_min": 165, "distance_km": 408,
       "cost_range_eur": { "min": 19, "max": 55 }
+    },
+    {
+      "id": "atl-cdg",
+      "from": "ATL", "to": "CDG",
+      "mode": "flight", "carrier": "Air France", "carrier_code": "AF",
+      "duration_min": 510, "distance_miles": 4748,
+      "notes": "Transatlantic via Paris CDG — Route B connection hub"
+    },
+    {
+      "id": "cdg-flr",
+      "from": "CDG", "to": "FLR",
+      "mode": "flight", "carrier": "Air France", "carrier_code": "AF",
+      "duration_min": 120, "distance_miles": 590,
+      "notes": "Intra-European leg to Florence Peretola"
+    },
+    {
+      "id": "flr-hotel",
+      "from": "FLR", "to": "HOTEL",
+      "mode": "taxi",
+      "duration_min": 20,
+      "notes": "Taxi or Uber from FLR to city center (~€20)"
+    },
+    {
+      "id": "smn-hotel",
+      "from": "SMN", "to": "HOTEL",
+      "mode": "walk",
+      "duration_min": 5,
+      "notes": "~7 min walk from Santa Maria Novella to Duomo area hotels"
     }
   ],
 
@@ -199,7 +229,7 @@
       "name": "Rome FCO + Train",
       "label": "Recommended",
       "priority": 1,
-      "segments": ["jax-atl-delta", "atl-fco-dl214", "fco-termini", "termini-smn"],
+      "segments": ["jax-atl-delta", "atl-fco-dl214", "fco-termini", "termini-smn", "smn-hotel"],
       "total_legs": 4,
       "flights": 2,
       "trains": 2,
@@ -218,8 +248,8 @@
       "name": "Direct to Florence FLR",
       "label": "Not recommended",
       "priority": 5,
-      "segments_description": "JAX → ATL → Euro Hub → FLR",
-      "total_legs": 3,
+      "segments": ["jax-atl-delta", "atl-cdg", "cdg-flr", "flr-hotel"],
+      "total_legs": 4,
       "flights": 3,
       "trains": 0,
       "total_duration_estimate_min": 1200,
@@ -238,7 +268,7 @@
       "name": "Milan MXP + Train",
       "label": "Best backup",
       "priority": 2,
-      "segments": ["jax-atl-delta", "atl-mxp", "mxp-centrale-mi", "centrale-mi-smn"],
+      "segments": ["jax-atl-delta", "atl-mxp", "mxp-centrale-mi", "centrale-mi-smn", "smn-hotel"],
       "total_legs": 4,
       "flights": 2,
       "trains": 2,
@@ -250,7 +280,7 @@
       "name": "Venice VCE + Train",
       "label": "Seasonal option",
       "priority": 3,
-      "segments": ["jax-atl-delta", "atl-vce", "vce-mestre", "mestre-smn"],
+      "segments": ["jax-atl-delta", "atl-vce", "vce-mestre", "mestre-smn", "smn-hotel"],
       "total_legs": 4,
       "flights": 2,
       "trains": 2,
@@ -261,7 +291,7 @@
       "name": "Naples NAP + Train",
       "label": "Emergency only",
       "priority": 4,
-      "segments": ["jax-atl-delta", "atl-nap", "nap-centrale-na", "centrale-na-smn"],
+      "segments": ["jax-atl-delta", "atl-nap", "nap-centrale-na", "centrale-na-smn", "smn-hotel"],
       "total_legs": 4,
       "flights": 2,
       "trains": 2,

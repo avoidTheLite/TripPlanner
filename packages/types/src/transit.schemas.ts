@@ -5,7 +5,7 @@ import { z } from 'zod';
 
 export const TransitNodeSchema = z.object({
   id: z.string(),
-  type: z.enum(['airport', 'train_station', 'bus_station']),
+  type: z.enum(['airport', 'train_station', 'bus_station', 'hotel']),
   city: z.string(),
   country: z.string(),
   name: z.string().optional(),

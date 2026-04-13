@@ -7,15 +7,21 @@ export const NODE_SIZES = {
   airport: 10,
   train_station: 9,
   bus_station: 8,
+  hotel: 12,
   default: 9,
 } as const;
 
 export const EDGE_STYLES = {
-  flight: { strokeWidth: 4, strokeDasharray: 'none' },
-  train: { strokeWidth: 3, strokeDasharray: 'none' },
-  bus: { strokeWidth: 2, strokeDasharray: '4 4' },
-  taxi: { strokeWidth: 2, strokeDasharray: '2 3' },
-  walk: { strokeWidth: 1, strokeDasharray: '2 4' },
+  // Double-line: thick outer colored line + thin inner white line → alternating color effect
+  flight: { strokeWidth: 6, innerStrokeWidth: 2, strokeDasharray: 'none' },
+  // Solid single line
+  train:  { strokeWidth: 3, strokeDasharray: 'none' },
+  // Bus: medium dashes
+  bus:    { strokeWidth: 2, strokeDasharray: '6 4' },
+  // Taxi/Uber: long dashes
+  taxi:   { strokeWidth: 2, strokeDasharray: '14 7' },
+  // Walking: short dashes
+  walk:   { strokeWidth: 2, strokeDasharray: '3 5' },
   default: { strokeWidth: 2, strokeDasharray: 'none' },
 } as const;
 

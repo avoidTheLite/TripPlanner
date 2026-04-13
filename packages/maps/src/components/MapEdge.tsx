@@ -32,6 +32,15 @@ export const MapEdge = ({
 
   const opacity = isActive ? (isHovered ? 1 : 0.85) : 0.15;
   const strokeWidth = isHovered ? edgeStyle.strokeWidth + 1 : edgeStyle.strokeWidth;
+  const dashArray = edgeStyle.strokeDasharray === 'none' ? undefined : edgeStyle.strokeDasharray;
+
+  // Flights use a double-line: thick colored outer + thin white inner → alternating color effect.
+  const innerStrokeWidth = 'innerStrokeWidth' in edgeStyle ? edgeStyle.innerStrokeWidth : undefined;
+  const isFlight = innerStrokeWidth !== undefined;
+
+  const transitionStyle: React.CSSProperties = {
+    transition: `opacity var(--duration-fast) var(--ease-default), stroke-width var(--duration-fast) var(--ease-default)`,
+  };
 
   return (
     <g
@@ -40,7 +49,7 @@ export const MapEdge = ({
         transition: `opacity var(--duration-normal) var(--ease-default)`,
       }}
     >
-      {/* Wider invisible hit area for easier hover/click */}
+      {/* Wide invisible hit area for easy hover/click */}
       <path
         d={pathD}
         stroke="transparent"
@@ -52,21 +61,49 @@ export const MapEdge = ({
         onClick={() => onClick?.(edge.id)}
         aria-label={`${edge.label ?? edge.type} route segment`}
       />
-      {/* Visible line */}
-      <path
-        d={pathD}
-        stroke={color}
-        strokeWidth={strokeWidth}
-        strokeDasharray={edgeStyle.strokeDasharray === 'none' ? undefined : edgeStyle.strokeDasharray}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        fill="none"
-        opacity={opacity}
-        className="pointer-events-none"
-        style={{
-          transition: `opacity var(--duration-fast) var(--ease-default), stroke-width var(--duration-fast) var(--ease-default)`,
-        }}
-      />
+
+      {isFlight ? (
+        <>
+          {/* Outer thick colored line */}
+          <path
+            d={pathD}
+            stroke={color}
+            strokeWidth={strokeWidth}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            fill="none"
+            opacity={opacity}
+            className="pointer-events-none"
+            style={transitionStyle}
+          />
+          {/* Inner thin white line — creates the alternating color (red-white-red) railroad effect */}
+          <path
+            d={pathD}
+            stroke="white"
+            strokeWidth={isHovered ? innerStrokeWidth + 0.5 : innerStrokeWidth}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            fill="none"
+            opacity={opacity}
+            className="pointer-events-none"
+            style={transitionStyle}
+          />
+        </>
+      ) : (
+        /* Single line for train, taxi, walk, bus */
+        <path
+          d={pathD}
+          stroke={color}
+          strokeWidth={strokeWidth}
+          strokeDasharray={dashArray}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          fill="none"
+          opacity={opacity}
+          className="pointer-events-none"
+          style={transitionStyle}
+        />
+      )}
     </g>
   );
 };

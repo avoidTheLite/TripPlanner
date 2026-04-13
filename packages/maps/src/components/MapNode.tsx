@@ -109,7 +109,7 @@ const getNodeShape = (
   isDestination: boolean,
   isHub: boolean,
 ): NodeStyle['shape'] => {
-  if (isDestination) return 'diamond';
+  if (isDestination || type === 'hotel') return 'diamond';
   if (isHub) return 'double-circle';
   if (type === 'train_station') return 'square';
   return 'circle';

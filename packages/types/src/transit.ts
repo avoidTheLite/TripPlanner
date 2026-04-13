@@ -4,7 +4,7 @@
 
 export interface TransitNode {
   id: string;
-  type: 'airport' | 'train_station' | 'bus_station';
+  type: 'airport' | 'train_station' | 'bus_station' | 'hotel';
   city: string;
   country: string;
   name?: string;

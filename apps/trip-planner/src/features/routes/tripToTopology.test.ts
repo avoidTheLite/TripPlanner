@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { tripToTopology } from './tripToTopology.ts';
+import { florenceTripData } from '../../data/loadTrip.ts';
 import type { Trip } from '@project/types';
 
 const minimalTrip: Trip = {
@@ -57,5 +58,47 @@ describe('tripToTopology', () => {
   it('uses layout algorithm schematic', () => {
     const topology = tripToTopology(minimalTrip);
     expect(topology.layout?.algorithm).toBe('schematic');
+  });
+});
+
+describe('Route B — Direct to Florence FLR (real trip data)', () => {
+  it('has 3 flight segments connecting exactly 4 unique nodes', () => {
+    const routeB = florenceTripData.routes.find((r) => r.id === 'route-b-flr');
+    expect(routeB).toBeDefined();
+    expect(routeB?.segments?.length).toBeGreaterThan(0);
+
+    const flightSegments = (routeB?.segments ?? [])
+      .map((id) => florenceTripData.edges.find((e) => e.id === id))
+      .filter((e): e is NonNullable<typeof e> => e?.mode === 'flight');
+
+    expect(flightSegments).toHaveLength(3);
+
+    const nodeIds = new Set<string>();
+    for (const edge of flightSegments) {
+      nodeIds.add(edge.from);
+      nodeIds.add(edge.to);
+    }
+    expect(nodeIds.size).toBe(4);
+    expect([...nodeIds]).toEqual(expect.arrayContaining(['JAX', 'ATL', 'CDG', 'FLR']));
+  });
+
+  it('each flight node in route B has a schematic position', () => {
+    const routeB = florenceTripData.routes.find((r) => r.id === 'route-b-flr')!;
+    const topology = tripToTopology(florenceTripData);
+
+    const flightNodeIds = ['JAX', 'ATL', 'CDG', 'FLR'];
+    for (const id of flightNodeIds) {
+      const node = topology.nodes.find((n) => n.id === id);
+      expect(node?.schematicPosition, `${id} should have a schematic position`).toBeDefined();
+    }
+  });
+
+  it('ends with a taxi segment to the hotel', () => {
+    const routeB = florenceTripData.routes.find((r) => r.id === 'route-b-flr')!;
+    const lastSegId = routeB.segments?.[routeB.segments.length - 1];
+    const lastEdge = florenceTripData.edges.find((e) => e.id === lastSegId);
+
+    expect(lastEdge?.mode).toBe('taxi');
+    expect(lastEdge?.to).toBe('HOTEL');
   });
 });
