@@ -1,0 +1,293 @@
+{
+  "trip": {
+    "id": "florence-may-2026",
+    "travelers": 2,
+    "origin": { "city": "Jacksonville", "code": "JAX", "lat": 30.4941, "lng": -81.6879 },
+    "destination": { "city": "Florence", "code": "SMN", "type": "train_station", "name": "Firenze Santa Maria Novella", "lat": 43.7764, "lng": 11.2474 },
+    "departure_date": "2026-05-03",
+    "departure_day": "Sunday",
+    "arrival_date": "2026-05-04"
+  },
+
+  "nodes": [
+    { "id": "JAX", "type": "airport", "city": "Jacksonville", "country": "US", "lat": 30.4941, "lng": -81.6879 },
+    { "id": "ATL", "type": "airport", "city": "Atlanta", "country": "US", "lat": 33.6407, "lng": -84.4277, "hub": true },
+    { "id": "FCO", "type": "airport", "city": "Rome", "country": "IT", "lat": 41.8003, "lng": 12.2389 },
+    { "id": "MXP", "type": "airport", "city": "Milan", "country": "IT", "lat": 45.6306, "lng": 8.7231 },
+    { "id": "VCE", "type": "airport", "city": "Venice", "country": "IT", "lat": 45.5053, "lng": 12.3519 },
+    { "id": "NAP", "type": "airport", "city": "Naples", "country": "IT", "lat": 40.8860, "lng": 14.2908 },
+    { "id": "FLR", "type": "airport", "city": "Florence", "country": "IT", "lat": 43.8100, "lng": 11.2051 },
+    { "id": "TERMINI", "type": "train_station", "city": "Rome", "country": "IT", "name": "Roma Termini", "lat": 41.9013, "lng": 12.5014 },
+    { "id": "CENTRALE_MI", "type": "train_station", "city": "Milan", "country": "IT", "name": "Milano Centrale", "lat": 45.4861, "lng": 9.2044 },
+    { "id": "MESTRE", "type": "train_station", "city": "Venice", "country": "IT", "name": "Venezia Mestre", "lat": 45.4822, "lng": 12.2306 },
+    { "id": "CENTRALE_NA", "type": "train_station", "city": "Naples", "country": "IT", "name": "Napoli Centrale", "lat": 40.8531, "lng": 14.2722 },
+    { "id": "SMN", "type": "train_station", "city": "Florence", "country": "IT", "name": "Firenze Santa Maria Novella", "lat": 43.7764, "lng": 11.2474 }
+  ],
+
+  "edges": [
+    {
+      "id": "jax-atl-delta",
+      "from": "JAX", "to": "ATL",
+      "mode": "flight", "carrier": "Delta", "carrier_code": "DL",
+      "frequency_daily": 9, "frequency_weekly": 57,
+      "duration_min": 75, "distance_miles": 271,
+      "departure_window": { "earliest": "05:20", "latest": "20:30" },
+      "on_time_pct": 82, "delay_avg_min": 15,
+      "cost_range": { "min": 80, "max": 250, "currency": "USD" },
+      "luggage": { "checked_free": 0, "checked_cost": 35, "carry_on": true },
+      "bookable_as_connection": true
+    },
+    {
+      "id": "jax-atl-southwest",
+      "from": "JAX", "to": "ATL",
+      "mode": "flight", "carrier": "Southwest", "carrier_code": "WN",
+      "frequency_daily": 13, "frequency_weekly": 94,
+      "duration_min": 77, "distance_miles": 271,
+      "departure_window": { "earliest": "06:00", "latest": "21:00" },
+      "on_time_pct": 80, "delay_avg_min": 18,
+      "cost_range": { "min": 80, "max": 180, "currency": "USD" },
+      "luggage": { "checked_free": 2, "checked_cost": 0, "carry_on": true },
+      "bookable_as_connection": false,
+      "cancellation_policy": "free_credit",
+      "notes": "Backup airline — free cancel, 2 free checked bags"
+    },
+    {
+      "id": "jax-atl-frontier",
+      "from": "JAX", "to": "ATL",
+      "mode": "flight", "carrier": "Frontier", "carrier_code": "F9",
+      "frequency_daily": 1.5, "frequency_weekly": 10,
+      "duration_min": 78, "distance_miles": 271,
+      "cost_range": { "min": 50, "max": 150, "currency": "USD" },
+      "luggage": { "checked_free": 0, "checked_cost": 50, "carry_on_cost": 45 },
+      "bookable_as_connection": false,
+      "notes": "Not recommended as backup — low frequency, bag fees"
+    },
+    {
+      "id": "atl-fco-dl214",
+      "from": "ATL", "to": "FCO",
+      "mode": "flight", "carrier": "Delta", "carrier_code": "DL",
+      "flight_number": "DL214",
+      "frequency_daily": 1, "frequency_weekly": 7,
+      "duration_min": 555, "distance_miles": 5021,
+      "scheduled_departure": "16:20", "scheduled_arrival": "07:35+1",
+      "departure_tz": "America/New_York", "arrival_tz": "Europe/Rome",
+      "on_time_pct": 96, "delay_avg_min": 12,
+      "aircraft": "A350",
+      "cost_range": { "min": 600, "max": 1200, "currency": "USD" },
+      "operates_sunday": true,
+      "recommended": true,
+      "codeshares": ["AF3669", "KL6061"]
+    },
+    {
+      "id": "atl-fco-dl66",
+      "from": "ATL", "to": "FCO",
+      "mode": "flight", "carrier": "Delta", "carrier_code": "DL",
+      "flight_number": "DL66",
+      "frequency_daily": 1, "frequency_weekly": 7,
+      "duration_min": 560, "distance_miles": 5021,
+      "scheduled_departure": "19:10", "scheduled_arrival": "10:30+1",
+      "departure_tz": "America/New_York", "arrival_tz": "Europe/Rome",
+      "on_time_pct": 60, "delay_avg_min": 22,
+      "aircraft": "A350",
+      "cost_range": { "min": 600, "max": 1200, "currency": "USD" },
+      "operates_sunday": true,
+      "recommended": false,
+      "notes": "Later departure, lower reliability — use as same-day backup"
+    },
+    {
+      "id": "atl-mxp",
+      "from": "ATL", "to": "MXP",
+      "mode": "flight", "carrier": "Delta", "carrier_code": "DL",
+      "frequency_daily": 1, "frequency_weekly": 4,
+      "duration_min": 545, "distance_miles": 4985,
+      "scheduled_departure": "17:00", "scheduled_arrival": "08:05+1",
+      "on_time_pct": 85, "delay_avg_min": 15,
+      "aircraft": "767",
+      "seasonal": true,
+      "backup_priority": 2
+    },
+    {
+      "id": "atl-vce",
+      "from": "ATL", "to": "VCE",
+      "mode": "flight", "carrier": "Delta", "carrier_code": "DL",
+      "frequency_weekly": 4,
+      "duration_min": 570,
+      "seasonal": true, "season_start": "03-01", "season_end": "10-31",
+      "backup_priority": 3
+    },
+    {
+      "id": "atl-nap",
+      "from": "ATL", "to": "NAP",
+      "mode": "flight", "carrier": "Delta", "carrier_code": "DL",
+      "frequency_weekly": 1,
+      "duration_min": 600,
+      "seasonal": true, "season_start": "05-01", "season_end": "10-31",
+      "backup_priority": 4,
+      "notes": "Very limited — emergency rebooking only"
+    },
+    {
+      "id": "fco-termini",
+      "from": "FCO", "to": "TERMINI",
+      "mode": "train", "carrier": "Trenitalia", "service": "Leonardo Express",
+      "frequency_min": 15,
+      "duration_min": 32, "distance_km": 31,
+      "cost_eur": 14,
+      "operating_hours": { "first_from_airport": "06:23", "last_from_airport": "23:53" },
+      "luggage": { "free": true, "no_limit": true },
+      "notes": "Nonstop, station inside airport"
+    },
+    {
+      "id": "termini-smn",
+      "from": "TERMINI", "to": "SMN",
+      "mode": "train", "carrier": "Trenitalia/Italo", "service": "Frecciarossa",
+      "frequency_daily": 50, "frequency_min_peak": 15,
+      "duration_min": 85, "distance_km": 232,
+      "speed_kmh": 300,
+      "cost_range_eur": { "min": 15, "max": 50 },
+      "classes": ["Standard", "Premium", "Business", "Executive"],
+      "luggage": { "free": true, "no_limit": true, "racks": true },
+      "wifi": true, "power": true, "cafe_car": true,
+      "notes": "City center to city center. No booking required, but reserved seats recommended."
+    },
+    {
+      "id": "mxp-centrale-mi",
+      "from": "MXP", "to": "CENTRALE_MI",
+      "mode": "train", "carrier": "Trenord", "service": "Malpensa Express",
+      "frequency_min": 30,
+      "duration_min": 50, "distance_km": 50,
+      "cost_eur": 13
+    },
+    {
+      "id": "centrale-mi-smn",
+      "from": "CENTRALE_MI", "to": "SMN",
+      "mode": "train", "carrier": "Trenitalia/Italo", "service": "Frecciarossa",
+      "frequency_daily": 33,
+      "duration_min": 115, "distance_km": 250,
+      "cost_range_eur": { "min": 15, "max": 55 }
+    },
+    {
+      "id": "vce-mestre",
+      "from": "VCE", "to": "MESTRE",
+      "mode": "bus", "duration_min": 20, "cost_eur": 8
+    },
+    {
+      "id": "mestre-smn",
+      "from": "MESTRE", "to": "SMN",
+      "mode": "train", "carrier": "Trenitalia/Italo", "service": "Frecciarossa",
+      "frequency_daily": 15,
+      "duration_min": 120, "distance_km": 204,
+      "cost_range_eur": { "min": 12, "max": 50 }
+    },
+    {
+      "id": "nap-centrale-na",
+      "from": "NAP", "to": "CENTRALE_NA",
+      "mode": "bus", "duration_min": 25, "cost_eur": 5
+    },
+    {
+      "id": "centrale-na-smn",
+      "from": "CENTRALE_NA", "to": "SMN",
+      "mode": "train", "carrier": "Trenitalia/Italo", "service": "Frecciarossa",
+      "frequency_daily": 29,
+      "duration_min": 165, "distance_km": 408,
+      "cost_range_eur": { "min": 19, "max": 55 }
+    }
+  ],
+
+  "routes": [
+    {
+      "id": "route-a-fco",
+      "name": "Rome FCO + Train",
+      "label": "Recommended",
+      "priority": 1,
+      "segments": ["jax-atl-delta", "atl-fco-dl214", "fco-termini", "termini-smn"],
+      "total_legs": 4,
+      "flights": 2,
+      "trains": 2,
+      "total_duration_estimate_min": 1260,
+      "rebooking_risk_pct": 8,
+      "risk_factors": {
+        "leg_delay_probability": [0.15, 0.04, 0.02, 0.02],
+        "connection_buffer_min": [120, null, 30, null],
+        "same_day_alternatives": [22, 1, 63, 50],
+        "luggage_transfers": 1,
+        "protected_ticket": true
+      }
+    },
+    {
+      "id": "route-b-flr",
+      "name": "Direct to Florence FLR",
+      "label": "Not recommended",
+      "priority": 5,
+      "segments_description": "JAX → ATL → Euro Hub → FLR",
+      "total_legs": 3,
+      "flights": 3,
+      "trains": 0,
+      "total_duration_estimate_min": 1200,
+      "rebooking_risk_pct": 28,
+      "risk_factors": {
+        "leg_delay_probability": [0.15, 0.18, 0.15],
+        "connection_buffer_min": [120, 90],
+        "same_day_alternatives": [22, 3, 2],
+        "luggage_transfers": 2,
+        "protected_ticket": true,
+        "notes": "FLR is tiny — very few inbound options if connection breaks"
+      }
+    },
+    {
+      "id": "route-c-mxp",
+      "name": "Milan MXP + Train",
+      "label": "Best backup",
+      "priority": 2,
+      "segments": ["jax-atl-delta", "atl-mxp", "mxp-centrale-mi", "centrale-mi-smn"],
+      "total_legs": 4,
+      "flights": 2,
+      "trains": 2,
+      "total_duration_estimate_min": 1380,
+      "rebooking_risk_pct": 12
+    },
+    {
+      "id": "route-d-vce",
+      "name": "Venice VCE + Train",
+      "label": "Seasonal option",
+      "priority": 3,
+      "segments": ["jax-atl-delta", "atl-vce", "vce-mestre", "mestre-smn"],
+      "total_legs": 4,
+      "flights": 2,
+      "trains": 2,
+      "rebooking_risk_pct": 14
+    },
+    {
+      "id": "route-e-nap",
+      "name": "Naples NAP + Train",
+      "label": "Emergency only",
+      "priority": 4,
+      "segments": ["jax-atl-delta", "atl-nap", "nap-centrale-na", "centrale-na-smn"],
+      "total_legs": 4,
+      "flights": 2,
+      "trains": 2,
+      "rebooking_risk_pct": 22
+    }
+  ],
+
+  "backup_strategy": {
+    "jax_atl_double_coverage": {
+      "primary": { "carrier": "Delta", "booking": "part_of_international_ticket" },
+      "insurance": { "carrier": "Southwest", "booking": "separate_one_way", "cost_range_usd": [80, 130], "cancel_policy": "free_credit", "checked_bags_free": 2 },
+      "not_recommended": { "carrier": "Frontier", "reason": "low_frequency_and_bag_fees" }
+    },
+    "atl_italy_rebooking_cascade": [
+      { "priority": 1, "destination": "FCO", "carrier": "Delta", "frequency": "daily" },
+      { "priority": 2, "destination": "MXP", "carrier": "Delta", "frequency": "4-7x_weekly" },
+      { "priority": 3, "destination": "VCE", "carrier": "Delta", "frequency": "seasonal" },
+      { "priority": 4, "destination": "NAP", "carrier": "Delta", "frequency": "1x_weekly_seasonal" }
+    ]
+  },
+
+  "meta": {
+    "currency_conversion": { "EUR_to_USD": 1.10 },
+    "data_collected": "2026-04-12",
+    "schedule_source": "FlightsFrom, FlightConnections, Trainline, Trenitalia",
+    "risk_model_version": "1.0",
+    "notes": "Schedules are based on published timetables as of data collection date. Actual availability for May 3 2026 should be verified at booking time."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "@project/types",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "devDependencies": {
+    "@project/tsconfig": "workspace:*",
+    "zod": "^3.24.2"
+  },
+  "dependencies": {
+    "zod": "^3.24.2"
+  }
+}

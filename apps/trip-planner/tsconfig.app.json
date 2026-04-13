@@ -1,0 +1,14 @@
+{
+  "extends": "@project/tsconfig/base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "rootDir": ".",
+    "outDir": "dist",
+    "paths": {
+      "@project/types": ["../../packages/types/src/index.ts"],
+      "@project/maps": ["../../packages/maps/src/index.ts"],
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["src", "vite.config.ts"]
+}
